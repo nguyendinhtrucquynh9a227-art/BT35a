@@ -1,0 +1,468 @@
+
+/* =================================
+   1. THIẾT LẬP CHUNG
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+
+    min-height: 100vh;
+
+    background: linear-gradient(
+        135deg,
+        #e1eaff,
+        #f0e5ff,
+        #dff5ff
+    );
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 30px 15px;
+}
+
+/* =================================
+   2. KHUNG GAME
+================================= */
+
+.game-container {
+    width: 100%;
+    max-width: 650px;
+
+    background: white;
+
+    padding: 30px;
+
+    border-radius: 25px;
+
+    box-shadow: 0 15px 45px rgba(60, 70, 130, 0.15);
+}
+
+/* =================================
+   3. TIÊU ĐỀ
+================================= */
+
+.game-header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.logo {
+    font-size: 42px;
+    margin-bottom: 10px;
+}
+
+.game-header h1 {
+    color: #4658bd;
+    font-size: 29px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.game-header p {
+    color: #8b94aa;
+    margin-top: 8px;
+    font-size: 14px;
+}
+
+/* =================================
+   4. BẢNG THÔNG TIN
+================================= */
+
+.game-info {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+
+    margin-bottom: 22px;
+}
+
+.info-box {
+    flex: 1;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    padding: 15px;
+
+    background: #f1f3ff;
+
+    border-radius: 14px;
+}
+
+.info-icon {
+    font-size: 27px;
+}
+
+.info-box p {
+    color: #8992a8;
+    font-size: 12px;
+    margin-bottom: 4px;
+}
+
+.info-box h2 {
+    color: #4d5fc5;
+    font-size: 22px;
+}
+
+/* =================================
+   5. NÚT CHƠI LẠI
+================================= */
+
+.button-area {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+#btnChoiLai {
+    border: none;
+
+    padding: 12px 28px;
+
+    border-radius: 10px;
+
+    background: linear-gradient(
+        135deg,
+        #536dfe,
+        #8060d9
+    );
+
+    color: white;
+
+    font-size: 14px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+#btnChoiLai:hover {
+    transform: translateY(-3px);
+
+    box-shadow: 0 6px 15px rgba(83, 109, 254, 0.3);
+}
+
+/* =================================
+   6. LƯỚI THẺ BÀI
+================================= */
+
+.game-board {
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 13px;
+
+    perspective: 1000px;
+}
+
+/* Khung từng thẻ */
+
+.card {
+    width: 100%;
+
+    aspect-ratio: 1 / 1;
+
+    cursor: pointer;
+
+    perspective: 1000px;
+}
+
+/* Phần có thể xoay 3D */
+
+.card-inner {
+    width: 100%;
+    height: 100%;
+
+    position: relative;
+
+    transform-style: preserve-3d;
+
+    transition: transform 0.6s;
+}
+
+/* Khi lật thẻ */
+
+.card.flipped .card-inner {
+    transform: rotateY(180deg);
+}
+
+/* Hai mặt của thẻ */
+
+.card-front,
+.card-back {
+    position: absolute;
+
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    border-radius: 15px;
+
+    backface-visibility: hidden;
+
+    -webkit-backface-visibility: hidden;
+}
+
+/* Mặt úp */
+
+.card-front {
+    background: linear-gradient(
+        135deg,
+        #536dfe,
+        #8865e5
+    );
+
+    color: white;
+
+    font-size: 34px;
+
+    box-shadow: 0 4px 10px rgba(70, 80, 170, 0.15);
+
+    transition: 0.3s;
+}
+
+.card:hover .card-front {
+    filter: brightness(1.12);
+}
+
+/* Mặt ngửa */
+
+.card-back {
+    background: #f2f4ff;
+
+    border: 2px solid #dce1ff;
+
+    transform: rotateY(180deg);
+
+    font-size: 43px;
+}
+
+/* Thẻ đã tìm được cặp */
+
+.card.matched .card-back {
+    background: #dcfce9;
+
+    border-color: #65ce91;
+
+    box-shadow: 0 0 10px rgba(60, 190, 120, 0.2);
+}
+
+.card.matched {
+    cursor: default;
+}
+
+/* =================================
+   7. HƯỚNG DẪN
+================================= */
+
+.instruction {
+    text-align: center;
+
+    color: #8992aa;
+
+    font-size: 13px;
+
+    margin-top: 25px;
+}
+
+/* =================================
+   8. HỘP THOẠI CHIẾN THẮNG
+================================= */
+
+.modal {
+    position: fixed;
+
+    inset: 0;
+
+    background: rgba(30, 40, 90, 0.65);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+
+    z-index: 100;
+}
+
+.hidden {
+    display: none;
+}
+
+.modal-content {
+    width: 100%;
+    max-width: 400px;
+
+    background: white;
+
+    padding: 35px 25px;
+
+    border-radius: 22px;
+
+    text-align: center;
+
+    animation: phongTo 0.4s ease;
+}
+
+.win-icon {
+    font-size: 65px;
+    margin-bottom: 15px;
+}
+
+.modal-content h2 {
+    color: #5364c9;
+    font-size: 27px;
+    margin-bottom: 12px;
+}
+
+.modal-content p {
+    color: #7e879c;
+    line-height: 1.6;
+}
+
+.result {
+    margin: 22px 0;
+
+    padding: 15px;
+
+    border-radius: 12px;
+
+    background: #f1f3ff;
+
+    color: #59647d;
+}
+
+.result strong {
+    display: block;
+
+    color: #5364c9;
+
+    font-size: 30px;
+
+    margin-top: 5px;
+}
+
+#btnChoiTiep {
+    width: 100%;
+
+    border: none;
+
+    padding: 14px;
+
+    border-radius: 10px;
+
+    background: linear-gradient(
+        135deg,
+        #536dfe,
+        #8060d9
+    );
+
+    color: white;
+
+    font-weight: bold;
+
+    font-size: 15px;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+#btnChoiTiep:hover {
+    transform: translateY(-3px);
+}
+
+/* =================================
+   9. HIỆU ỨNG
+================================= */
+
+@keyframes phongTo {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* =================================
+   10. RESPONSIVE
+================================= */
+
+@media (max-width: 550px) {
+
+    .game-container {
+        padding: 20px 15px;
+    }
+
+    .game-header h1 {
+        font-size: 23px;
+    }
+
+    .game-info {
+        gap: 10px;
+    }
+
+    .info-box {
+        padding: 12px 8px;
+        gap: 7px;
+    }
+
+    .info-icon {
+        font-size: 21px;
+    }
+
+    .info-box h2 {
+        font-size: 19px;
+    }
+
+    .game-board {
+        gap: 9px;
+    }
+
+    .card-front {
+        font-size: 27px;
+    }
+
+    .card-back {
+        font-size: 32px;
+        border-radius: 10px;
+    }
+}
+
+@media (max-width: 350px) {
+
+    .game-container {
+        padding: 15px 10px;
+    }
+
+    .game-board {
+        gap: 6px;
+    }
+
+    .card-back {
+        font-size: 25px;
+    }
+
+    .card-front {
+        font-size: 22px;
+    }
+}

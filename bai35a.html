@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Game lật thẻ tìm cặp hình</title>
+
+    <!-- Kết nối CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="game-container">
+
+        <!-- Tiêu đề -->
+        <header class="game-header">
+            <div class="logo">🎮</div>
+
+            <h1>MEMORY MATCHING</h1>
+
+            <p>Tìm những cặp hình giống nhau!</p>
+        </header>
+
+        <!-- Bảng thông tin -->
+        <div class="game-info">
+
+            <div class="info-box">
+                <span class="info-icon">🔄</span>
+
+                <div>
+                    <p>Số lượt lật</p>
+                    <h2 id="soLuot">0</h2>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <span class="info-icon">🏆</span>
+
+                <div>
+                    <p>Số cặp đã tìm</p>
+                    <h2 id="soCap">0/8</h2>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Nút chơi lại -->
+        <div class="button-area">
+            <button id="btnChoiLai">
+                ↻ Chơi lại
+            </button>
+        </div>
+
+        <!-- Bảng thẻ bài -->
+        <div id="gameBoard" class="game-board">
+        </div>
+
+        <!-- Hướng dẫn -->
+        <div class="instruction">
+            💡 Hãy lật hai thẻ để tìm những hình giống nhau.
+        </div>
+
+    </div>
+
+    <!-- Bảng thông báo chiến thắng -->
+    <div id="hopThoai" class="modal hidden">
+
+        <div class="modal-content">
+
+            <div class="win-icon">🏆</div>
+
+            <h2>CHÚC MỪNG!</h2>
+
+            <p>Bạn đã tìm được tất cả 8 cặp hình!</p>
+
+            <div class="result">
+                Số lượt lật của bạn:
+                <strong id="ketQuaLuot">0</strong>
+            </div>
+
+            <button id="btnChoiTiep">
+                Chơi lại ngay
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- Kết nối JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+</html>
